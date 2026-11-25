@@ -5,6 +5,38 @@
             <div class="snowflake" v-for="i in 30" 
             :key="i" :style="{ left: `${Math.random() * 100}%`, animationDelay: `${Math.random() * 10}s`, animationDuration: `${8 + Math.random() * 12}s` }">❄</div>
         </div>
+
+        <!--  modal correspondant à l'image cliquée  -->
+           <UModal
+                :title="selectedDay?.label ?? 'TITRE'"
+                :description="selectedDay?.description ?? 'DESCRIPTION'"
+                v-model="showModal"
+                :ui="{ background: 'bg-gray-500', base: '', padding: 'p-5', width: 'w-[80vw] h-[80vh] !max-w-[100vw]', container: 'grid items-center relative' }">
+                <div class = "relative">
+                    <div class="text-xl font-bold m-2 p-2">{{ selectedDay?.label ?? 'TITRE' }}</div>
+                    <div class="flex p-3 items-center justify-around">
+                        <NuxtImg :src="selectedDay?.image ?? 'calendrier-numistral/logo-numistral.svg'" :alt="selectedDay?.title" 
+                        class="max-h-[60vh] filter invert m-auto my-3"/>
+                    </div>
+                    <div class="m-2 p-2 max-w-[60%] mx-auto text-lg">{{ selectedDay?.description ?? 'DESCRIPTION' }}</div>
+                    
+                    <div class="grid absolute top-4 left-4">
+                        <div v-for="key in ['title', 'author', 'date']" :key class = "flex flex-row gap-2 mb-4 text-md ">
+                            <label for="" class = "text-teal-600">{{ key === 'title' ? 'Titre original' : key === 'author' ? 'Auteur' : 'Date' }}</label>
+                            <div>{{ selectedDay?.[key] ?? (key === 'title' ? 'TITRE' : key === 'author' ? 'AUTEUR' : 'DATE') }}</div>
+                        </div>
+                    </div>
+                </div>
+            </UModal>
+
+        <!-- <UModal v-model="showModal" :ui="{ background: 'bg-gray-500', base: '', padding: 'p-5', width: 'w-72 h-32', container: 'grid items-center' }">
+        <div class="text-xl font-bold m-2 p-2">Bravo... défi réussi !</div>
+        <div class="flex p-3 items-center justify-around">
+          <UButton  variant="soft" >
+            {{ false ? 'Chargement...' : 'Rejouer' }}</UButton>
+          <NuxtLink to="/" class="text-teal-600 underline">Retour aux quizz</NuxtLink>
+        </div>
+      </UModal> -->
         
         <div class="header-section space-y-4 flex flex-col ">
             <h1 class = "text-2xl md:text-3xl flex gap-4">
@@ -19,11 +51,13 @@
         </div>
 
         <div v-auto-animate id="calendar-grid" class="grid grid-cols-4 md:grid-cols-5 gap-4 my-5" >
-            <div v-for="day in days" :key="day" class="calendar-day border border-white/40 p-4 text-center min-h-[15vh] backdrop-brightness-50 hover:brightness-110 hover:border-white/60" 
+            <div v-for="(day, index) in days" :key="index" 
+            @click = "selectedDay = day; showModal = true"
+            class="calendar-day border border-white/40 p-4 text-center min-h-[15vh] backdrop-brightness-50 hover:brightness-110 hover:border-white/60" 
             :class = "{ 'opacity-50': !ready }">
-                <span class="text- font-bold">{{ day }}</span>
-                <NuxtImg src = "calendrier-numistral/logo-numistral.svg" alt="Logo Numistral" class = "h-10 filter invert m-auto my-3 "/>
-
+                <span class="text- font-bold">{{ index + 1 }}</span>
+                <!-- <NuxtImg :src="day.image ?? 'calendrier-numistral/logo-numistral.svg'" alt="Logo Numistral" class="h-10 filter invert m-auto my-3 "/> -->
+                <NuxtImg src="calendrier-numistral/logo-numistral.svg" alt="Logo Numistral" class="h-10 filter invert m-auto my-3 "/>
             </div>
         </div>
 
@@ -32,10 +66,20 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watchEffect } from 'vue'
+
+const showModal = ref(false)
+const selectedDay = ref()
+
+watchEffect(() => {
+    console.log(selectedDay.value)
+})
+
+import daysConfig from "@/assets/days.json"
+const days = ref(daysConfig)
 
 
-const days = ref(Array.from({ length: 24 }, (_, i) => i + 1))
+// const dayNumbers = ref(Array.from({ length: 24 }, (_, i) => i + 1))
 const shuffle = (array: any[]) => {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -72,7 +116,11 @@ useSeoMeta({
 });
 </script>
 
-<style scoped>
+<style >
+
+.bg-gray-50{
+    background: linear-gradient(90deg, rgba(6, 61, 92, 1) 0%, rgb(18 41 61) 49%, rgba(0, 0, 0, 1) 100%) !important;
+}
 
 .pine-animated {
     display: inline-block;
