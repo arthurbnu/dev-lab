@@ -5,10 +5,16 @@
         <CalendrierNumistralHeadings :showLink="false" />
 
         <div class = "flex items-center gap-4">  
-            <h3 class = "text-xl inline"> Jour {{ dayNumber }} - <span class = "text-teal-600 mr-3"> {{ day.title }}</span></h3>
+            <h3 class = "text-xl inline"> Jour {{ dayNumber }} - <span class = "text-teal-600 mr-3"> {{ day.label }}</span></h3>
             <NuxtLink to="/calendrier-numistral" class="opacity-75 underline hover:opacity-100">Retour au calendrier</NuxtLink>
         </div>
-        <NuxtImg :src="day.image" :alt="day.title" class = "min-h-[60vh]" />
+
+        <figure>
+            <figcaption class = "italic">
+                {{ day.title }}
+            </figcaption>
+            <NuxtImg :src="day.image" :alt="day.title" class = "w-full" />
+        </figure>
 
         <p>{{ day.description }}</p>
         <p><strong>Auteur :</strong> {{ day.author }}</p>
@@ -33,7 +39,7 @@ const day = computed(() => days.value[dayNumber.value - 1])
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title  = "Calendrier Numistral - " + day.value.title;
-const description = "Découvrez une nouvelle image chaque jour" ;
+const description = day.value.label + " - Découvrez une nouvelle image chaque jour" ;
 useSeoMeta({
   title,
   description,

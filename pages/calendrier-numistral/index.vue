@@ -12,7 +12,7 @@
             <!-- :class = "{ 'opacity-50': !ready }"> -->
             <NuxtLink v-for="(day, index) in days" :key="index" 
             :to="`/calendrier-numistral/${index + 1}`"
-            class="calendar-day border border-white/40 p-4 text-center min-h-[15vh] backdrop-brightness-50 hover:brightness-110 hover:border-white/60" >
+            class="calendar-day border border-white/40 p-4 text-center min-h-[15vh] hover:border-white/60" >
                 <span class="text- font-bold">{{ index + 1 }}</span>
                 <NuxtImg src="calendrier-numistral/logo-numistral.svg" alt="Logo Numistral" class="h-10 filter invert m-auto my-3 "/>
             </NuxtLink>
