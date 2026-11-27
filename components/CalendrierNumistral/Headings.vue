@@ -11,6 +11,9 @@
                 href="https://www.numistral.fr/fr/numistral" target="_blank" class="text-teal-300 underline hover:text-teal-500 flex items-center gap-2">
                 Visitez Numistral
             </a>
+
+        <hr class = "border-white/40 my-4">
+
     </div>
 </template>
 

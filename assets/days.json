@@ -2,7 +2,7 @@
     {
         "label": "Bougie",
         "description": "Comment vos bougies de l’Avent brûlent-elles ? Quels éléments chimiques sont mis en lumière pour vous éclairer ? Cet ouvrage de E. L Youmans, publié quatorze ans avant le tableau de Mendeleïev, s’applique à expliquer aux néophytes les principes de base des éléments chimiques, appliqués aux objets du quotidien.",
-        "image": "calendrier-numistral/chemistry_combustion_and_illumination.jpg",
+        "image": "chemistry_combustion_and_illumination.jpg",
         "title": "Chemical Atlas",
         "author": "Edward Livingston Youmans",
         "date": "1855",
@@ -11,7 +11,7 @@
     {
         "label": "Journaux de tranchées",
         "description": "La Bnu conserve une importante collection de journaux de tranchées allemands datant de la Première Guerre mondiale. Ils ont pour particularité d'avoir été illustrés par des soldats artistes souvent formés dans les écoles d'art allemandes qui ont mis leur talent à profit pour égayer pour leurs camarades du front ces publications qui livraient des informations aux soldats.",
-        "image": "calendrier-numistral/Die_bayerische_Landwehr___herausgegeben_[...]_bpt6k9416318n.JPEG",
+        "image": "Die_bayerische_Landwehr___herausgegeben_[...]_bpt6k9416318n.JPEG",
         "title": "Die bayerische Landwehr",
         "date": "décembre 1916",
         "url" : "https://numistral.bnf.fr/ark:/12148/bpt6k9416318n"
@@ -19,7 +19,7 @@
     {
         "label": "Marché de Noël",
         "description": "Né en 1570, le marché de Nöel de Strasbourg ou Christkindeslmärik est l'un des plus anciens marchés de Noël de France. À partir de 1870, il se déploie sur la place Broglie, cette photo illustre un stand des années 1910 qui proposait des pains d'épices produits à Gertwiller dont c'est toujours la spécialité de nos jours.",
-        "image": "calendrier-numistral/Strasbourg_place_Broglie_foire_de_[...]_btv1b10109434k.JPEG",
+        "image": "Strasbourg_place_Broglie_foire_de_[...]_btv1b10109434k.JPEG",
         "title": "Strasbourg, place Broglie, foire de Noël",
         "date": "1910 ?",
         "url" : "https://numistral.bnf.fr/ark:/12148/btv1b10109434k"
@@ -27,7 +27,7 @@
     {
         "label": "Crèche",
         "description": "La lithographie se développe au cours du 19e siècle. La production des ateliers de Wissembourg est alors particulièrement réputée et rencontre un important succès populaire. Parmi cette offre figure cette crèche à découper et à monter soi-même qui était destinée à réaliser un bricolage de Noël pour créer cette crèche en papier.",
-        "image": "calendrier-numistral/Découpage___Krippe_=_Crèche__btv1b10112403s.JPEG",
+        "image": "Découpage___Krippe_=_Crèche__btv1b10112403s.JPEG",
         "title": "Découpage : Krippe = Crèche",
         "author": "Burgkardt's Nachf. C (Wissembourg)",
         "date": "vers 1890 ?",
@@ -36,7 +36,7 @@
     {
         "label": "Sports d'hiver",
         "description": "Les sports d'hiver se développent au début du 20e siècle et avec eux le besoin de s'équiper. Cette affiche publicitaire des années 1930 dessinée par Hella Arno fait la promotion du matériel nécessaire pour pratiquer le Télémark, une technique de ski de descente avec le talon libre.",
-        "image": "calendrier-numistral/Télémark_-_Chaussures_de_compétition_[...]Hella-Arno_(1904-2000_btv1b102000688.JPEG",
+        "image": "Télémark_-_Chaussures_de_compétition_[...]Hella-Arno_(1904-2000_btv1b102000688.JPEG",
         "title": "Télémark - Chaussures de compétition",
         "author": "Hella Arno",
         "date": "1930",
@@ -45,7 +45,7 @@
     {
         "label":"Apprentissage",
         "description": "L'école d'apprentissage de la Société alsacienne des constructions mécaniques (SACM) prenait en charge l'éducation physique des apprentis. En plein hiver, le cross avait lieu dans la neige du Tannenwald, avec les petites chaussures de tennis ou les chaussures de basket non doublées.",
-        "image": "calendrier-numistral/apprentissage.png",
+        "image": "apprentissage.png",
         "title": "Apprentissage : éducation sportive, le cross au Tannenwald",
         "author":"",
         "date": "1952",
@@ -55,7 +55,7 @@
     {
         "label":"Beaux arts - apprentissage",
         "description": "Paysage d'hiver avec patineurs et trappe aux oiseaux est une peinture réalisée par Pieter Bruegel l'Ancien en 1565. Elle montre une scène de village avec des patineurs sur une rivière gelée et des oiseaux qui se rassemblent autour d'un piège sur le sol enneigé et dans des arbres nus. Elle est conservée aux Musées royaux des beaux arts de Belgique. La reproduction visible dans Numistral est une copie sur plaque de verre destinée à l'apprentissage des étudiants en histoire de l'art de l'université de Strasbourg. ",
-        "image": "calendrier-numistral/beaux-arts-apprentissage.jpg",
+        "image": "beaux-arts-apprentissage.jpg",
         "title": "Paysage d'hiver avec patineurs et trappe aux oiseaux [copie sur plaque de verre]",
         "author": "Pieter Bruegel l'Ancien",
         "date": "1565 pour l'original ; fin 19e siècle pour la plaque de verre",
@@ -65,7 +65,7 @@
     {
         "label":"Chauffage",
         "description": "Un Kachelofe ou Kochlofa ou Kachelowe est un poêle de masse typique d'Alsace, de Moselle germanophone et des pays germaniques (Kachelofen en allemand) et d'Europe centrale. Il est caractérisé par son foyer fermé. Ce récupérateur de chaleur a été inventé simultanément à Constance et à Strasbourg au milieu du 16e siècle et est resté en usage courant jusqu'au milieu du 20e siècle. Cette publicité d'un fabricant strasbourgeois date de 1880.",
-        "image": "calendrier-numistral/Fabrique_de_poêles_et_Cuisinières_[...]_btv1b102145949.JPEG",
+        "image": "Fabrique_de_poêles_et_Cuisinières_[...]_btv1b102145949.JPEG",
         "title": "Fabrique de poêles et Cuisinières en Faience et émail ERNEST WEISS 10, rue Ste Marguerite Strasbourg",
         "author":"",
         "date": "1880",
@@ -75,7 +75,7 @@
     {
         "label":"Gastronomie",
         "description": "Les fêtes de Noël s'accompagnent d'un bon repas, Numistral met en valeur la gastronomie alsacienne, notamment avec cette affiche illustrée par Hansi qui réunit les plus beaux produits du terroir alsacien : vins blancs et kougelhopf. ",
-        "image": "calendrier-numistral/Au_bon_vin_d'Alsace___[...]Hansi_(1873-1951)_btv1b10112078d.JPEG",
+        "image": "Au_bon_vin_d'Alsace___[...]Hansi_(1873-1951)_btv1b10112078d.JPEG",
         "title": "Au bon vin d'Alsace",
         "author": "Hansi",
         "date": "194?",
@@ -85,7 +85,7 @@
     {
         "label":"Pôle Nord",
         "description": "Avant d'être le lieu supposé abriter le père Noël, la pôle Nord a fait l'objet d'une instance activité scientifique visant à l'explorer et le cartographier. Cette carte du 17e siècle témoigne de cette recherche qui était alors toujours en cours au sujet de ce continent arctique mystérieux.",
-        "image": "calendrier-numistral/Nova_et_accurata_Poli_Arctici_[...]Janssonius_Johannes_btv1b10100436c.JPEG",
+        "image": "Nova_et_accurata_Poli_Arctici_[...]Janssonius_Johannes_btv1b10100436c.JPEG",
         "title": "Nova et accurata Poli Arctici et terrarum Circumiacentium descriptio",
         "author": "Janssonius, Johannes (1588-1664)",
         "date": "1650",

@@ -14,7 +14,7 @@ export default defineNuxtConfig({
   '@formkit/auto-animate/nuxt',
   "@morev/vue-transitions/nuxt",
   'nuxt3-leaflet',
-
+  "@nuxt/fonts",
  ],
 
  quasar: { 
