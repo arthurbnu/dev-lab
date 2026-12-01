@@ -9,23 +9,7 @@
         <CalendrierNumistralHeadings />
 
         <div v-auto-animate id="calendar-grid" class="grid grid-cols-4 md:grid-cols-6 gap-4 my-5" >
-            <!-- :class = "{ 'opacity-50': !ready }"> -->
-            <!--  current day img bg if already passed -->
-            <NuxtLink v-for="(day, index) in days" :key="index" 
-            :to="`/calendrier-numistral/${index + 1}`"
-            class="calendar-day border border-white/40 p-4 text-center min-h-[13vh] hover:border-white/60 rounded-md bg-teal-700 relative bg-cover bg-center"
-            :style="alreadyPassed(index) ? 'background-image : url(' + day.image.replace('calendrier-numistral/calendrier-numistral', 'calendrier-numistral') + ')' : 'background-image: none'">
-                <!-- <span class="block text-black font-bold w-15 h-15 bg-white rounded-full">{{ index + 1 }}</span> -->
-                <NuxtImg v-if = "!alreadyPassed(index)" src="calendrier-numistral/logonumicerf.png" alt="Logo Numistral" class="h-12 filter  m-auto my-8 "/>
-
-                <!-- <UAvatar v-if = "alreadyPassed(index)" :text ="index + 1" size="md" class = "bg-white text-black" color = "black"></UAvatar> -->
-                 <div v-if = "alreadyPassed(index)" class = "bg-white w-8 h-6 text-black rounded-lg text-lg font-bold font-[fraunces]">{{ index + 1 }}</div>
-                 <div v-else class = "day_nb absolute top-3 left-4 text-lg font-bold">{{ index + 1 }}</div>
-                <!-- <NuxtImg src="calendrier-numistral/logo-numistral.svg" alt="Logo Numistral" class="h-10 filter invert m-auto my-3 "/> -->
-                <span v-if = "alreadyPassed(index)" class = "flex items-center justify-center absolute bottom-0 h-12 w-full bg-white left-0 rounded-md rounded-tl-none rounded-tr-none text-black">
-                    {{ alreadyPassed(index) ? day.label : index }}
-                </span>
-            </NuxtLink>
+            <CalendrierNumistralCalendarDay v-for="(day, index) in days" :key="index" :day />
         </div>
 
 
@@ -37,11 +21,7 @@ import { ref, onMounted } from 'vue'
 import daysConfig from "@/assets/days.json"
 const days = ref(daysConfig)
 
-// const currentDay = new Date().getDate()
-const currentDay = 6
-const alreadyPassed = (index: number) => index + 1 < currentDay
-// number of day in the month
-// const dayNumber = currentDay
+
 
 // const dayNumbers = ref(Array.from({ length: 24 }, (_, i) => i + 1))
 const shuffle = (array: any[]) => {
@@ -51,14 +31,6 @@ const shuffle = (array: any[]) => {
     }
     return array;
 }
-
-const ready = ref(false)
-onMounted(() => {
-    // setTimeout(() => {
-    //     days.value = shuffle(days.value)
-    //     ready.value = true
-    // }, 700)
-})
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title  = "Le calendrier de l'avent";
