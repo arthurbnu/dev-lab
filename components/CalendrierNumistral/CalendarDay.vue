@@ -11,7 +11,7 @@
         <div v-else class="day_nb absolute top-3 left-4 text-lg font-bold">{{ day.index }}</div>
 
         <span v-if="isPassed"
-            class="md:!flex hidden items-center justify-center absolute bottom-0 h-12 w-full bg-white left-0 font-[fraunces] font-semibold rounded-md rounded-tl-none rounded-tr-none text-black px-1 overflow-ellipsis whitespace-nowrap text-wrap">
+            class="lg:!flex hidden items-center justify-center absolute bottom-0 h-12 w-full bg-white left-0 font-[fraunces] font-semibold rounded-md rounded-tl-none rounded-tr-none text-black px-1 overflow-ellipsis whitespace-nowrap text-wrap">
             {{ day.label }}
         </span>
     </NuxtLink>
@@ -36,6 +36,9 @@ const isPassed = computed(() => props.day.index < currentDay)
 
 const style = computed(() => isPassed.value     ? { 'background-image': 'url(' + url + props.day.image + ')' } 
                                                 : { 'background-image': 'none' })
+
+// const style = computed(() => isPassed.value     ? { 'background-image': 'url(' + url +encodeURIComponent(props.day.image) + ')' } 
+
 
 // Current day animates shortly after being loaded
 const keepPulsing = ref(true)

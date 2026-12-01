@@ -17,20 +17,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
 import daysConfig from "@/assets/days.json"
 const days = ref(daysConfig)
 
-
-
-// const dayNumbers = ref(Array.from({ length: 24 }, (_, i) => i + 1))
-const shuffle = (array: any[]) => {
-    for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [array[i], array[j]] = [array[j], array[i]];
-    }
-    return array;
-}
+// const shuffle = (array: any[]) => {
+//     for (let i = array.length - 1; i > 0; i--) {
+//         const j = Math.floor(Math.random() * (i + 1));
+//         [array[i], array[j]] = [array[j], array[i]];
+//     }
+//     return array;
+// }
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title  = "Le calendrier de l'avent";
@@ -53,8 +49,8 @@ useSeoMeta({
 
 <style >
 
-.day_nb {
-    font-family: Fraunces, serif;
+.my-override-container:has(.advent-container){
+    max-width: 1200px;
 }
 
 /* // FIX  */
