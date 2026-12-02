@@ -6,7 +6,7 @@
 
         <div class="flex items-center gap-5">
             <h3 class="text-xl flex gap-3 items-baseline"> 
-                <small >{{ dayNumber }} décembre </small>
+                <small >{{ dayNumber == 1 ? "1er" : dayNumber }} décembre </small>
                 <span class="text-teal-400 mr-3"> 
                     {{ day.label }}
                 </span>
