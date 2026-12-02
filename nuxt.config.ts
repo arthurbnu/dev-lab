@@ -54,6 +54,11 @@ export default defineNuxtConfig({
       'sparql',
      ]
    },
+   csv: {
+     delimeter: ';',
+       // @ts-expect-error l'option réelle de csvtojson, absente du type de Nuxt Content
+      delimiter: ';'
+   }
  },
 
  googleFonts: {

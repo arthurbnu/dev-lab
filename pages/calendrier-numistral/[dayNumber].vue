@@ -7,7 +7,8 @@
         <div class="flex items-center gap-4">
             <h3 class="text-xl inline"> Jour {{ dayNumber }} - <span class="text-teal-600 mr-3"> {{ day.label }}</span>
             </h3>
-            <NuxtLink to="/calendrier-numistral" class="opacity-75 underline hover:opacity-100">Retour au calendrier
+            <NuxtLink to="/calendrier-numistral" class="opacity-75 underline hover:opacity-100">
+                Retour au calendrier
             </NuxtLink>
         </div>
 
@@ -36,22 +37,38 @@
 
 <script setup>
 
-
 import daysConfig from "@/assets/days.json"
 const days = ref(daysConfig)
 const route = useRoute()
-const dayNumber = computed(() => parseInt(route.params.dayNumber))
-const day = computed(() => days.value[dayNumber.value - 1])
+const dayNumber = parseInt(route.params.dayNumber)
 
+const currentDayNumber = new Date().getDate()
+const diffBetweenTodayAndDay = dayNumber - currentDayNumber
+const isTomorrow = diffBetweenTodayAndDay === 1
+
+const comingSoonDay = {
+    // index: 0,
+    label: "à découvrir bientôt",
+    description: `Revenez ici ${isTomorrow ? "demain !" : "dans " + diffBetweenTodayAndDay + " jours !"}`,
+    image: "default.png",
+    title: "à découvrir bientôt",
+    author: "...",
+    date: "...",
+    url : "https://numistral.bnf.fr"
+}
+
+const day = dayNumber <= currentDayNumber 
+                            ? days.value.find(d => d.index === dayNumber) 
+                            : comingSoonDay
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
-const title = "Calendrier Numistral - " + day.value.title;
-const description = day.value.label + " - Découvrez une nouvelle image chaque jour";
+const title = "Calendrier Numistral - " + day.title;
+const description = day.label + " - Découvrez une nouvelle image chaque jour";
 useSeoMeta({
     title,
     description,
     author: "arthur.brody@bnu.fr",
-    ogImage: baseUrl + day.value.image,
+    ogImage: baseUrl + day.image,
     ogUrl: baseUrl + "calendrier-numistral",
     ogType: "website",
     ogTitle: title,

@@ -6,7 +6,7 @@
 
         <NuxtImg v-if="!isPassed" src="calendrier-numistral/logonumicerf.png" alt="Logo Numistral - version Noël" class="h-12" />
 
-        <UAvatar v-if = "isPassed" :text ="day.index" size="md" class = "absolute top-3 left-4 opacity-70 filter invert font-[fraunces] [&>*]:!font-bold" />
+        <UAvatar v-if = "isPassed" :text ="day.index.toString()" size="md" class = "absolute top-3 left-4 opacity-70 filter invert font-[fraunces] [&>*]:!font-bold" />
 
         <div v-else class="day_nb absolute top-3 left-4 text-lg font-bold">{{ day.index }}</div>
 
@@ -23,16 +23,16 @@
 const props = defineProps({
     day: {
         type: Object,
-        default: () => ({})
+        // default: () => ({})
     }
 })
 
 
 const url = 'https://dev-lab-one.vercel.app/calendrier-numistral/'
 
-// const currentDay = new Date().getDate()
-const currentDay = 10
-const isPassed = computed(() => props.day.index < currentDay)
+// const currentDay = 10
+const currentDay = new Date().getDate()
+const isPassed = computed(() => props.day.index <= currentDay)
 
 const style = computed(() => isPassed.value     ? { 'background-image': 'url(' + url + props.day.image + ')' } 
                                                 : { 'background-image': 'none' })

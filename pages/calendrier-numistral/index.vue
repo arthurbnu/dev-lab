@@ -17,16 +17,13 @@
 </template>
 
 <script setup lang="ts">
-import daysConfig from "@/assets/days.json"
-const days = ref(daysConfig)
 
-// const shuffle = (array: any[]) => {
-//     for (let i = array.length - 1; i > 0; i--) {
-//         const j = Math.floor(Math.random() * (i + 1));
-//         [array[i], array[j]] = [array[j], array[i]];
-//     }
-//     return array;
-// }
+const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
+  queryContent("/calendrier-numistral").find()
+);
+
+watchEffect(() => console.log(daysConf.value?.[0]?.body))
+const days = computed(() => daysConf.value?.[0]?.body)
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title  = "Le calendrier de l'avent";
@@ -49,14 +46,12 @@ useSeoMeta({
 
 <style >
 
+/*  overriding max-width and bg for this specific page */
 .my-override-container:has(.advent-container){
     max-width: 1200px;
 }
-
-/* // FIX  */
-/* // FIX  */
-.bg-gray-50{
-    background: linear-gradient(90deg, rgba(6, 61, 92, 1) 0%, rgb(18 41 61) 49%, rgba(0, 0, 0, 1) 100%) !important;
+body:has(.advent-container){
+    background: linear-gradient(90deg, rgba(6, 61, 92, 1) 0%, rgb(18 41 61) 49%, rgba(0, 0, 0, 1) 100%);
 }
 
 /* Animation des flocons de neige */
