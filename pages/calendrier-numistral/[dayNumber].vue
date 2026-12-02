@@ -25,7 +25,7 @@
                 </figcaption>
             </figure>
 
-            <div class = "space-y-4">
+            <div class = "space-y-4 text-md lg:text-lg">
                 <p>{{ day.description }}</p>
                 <p><strong>Auteur :</strong> {{ day.author }}</p>
                 <p><strong>Date :</strong> {{ day.date }}</p>
