@@ -4,8 +4,12 @@
 
         <CalendrierNumistralHeadings :showLink="false" />
 
-        <div class="flex items-center gap-4">
-            <h3 class="text-xl inline"> Jour {{ dayNumber }} - <span class="text-teal-600 mr-3"> {{ day.label }}</span>
+        <div class="flex items-center gap-5">
+            <h3 class="text-xl flex gap-3 items-baseline"> 
+                <small >{{ dayNumber }} décembre </small>
+                <span class="text-teal-400 mr-3"> 
+                    {{ day.label }}
+                </span>
             </h3>
             <NuxtLink to="/calendrier-numistral" class="opacity-75 underline hover:opacity-100">
                 Retour au calendrier
@@ -37,9 +41,12 @@
 
 <script setup>
 
-import daysConfig from "@/assets/days.json"
-const days = ref(daysConfig)
+const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
+  queryContent("/calendrier-numistral").find()
+);
+const days = daysConf.value?.[0]?.body
 const route = useRoute()
+const spoil = computed(() => route.query.spoil !== undefined)
 const dayNumber = parseInt(route.params.dayNumber)
 
 const currentDayNumber = new Date().getDate()
@@ -57,13 +64,13 @@ const comingSoonDay = {
     url : "https://numistral.bnf.fr"
 }
 
-const day = dayNumber <= currentDayNumber 
-                            ? days.value.find(d => d.index === dayNumber) 
+const day = dayNumber <= currentDayNumber || spoil.value
+                            ? days.find(d => d.index == dayNumber) 
                             : comingSoonDay
-
+                            
 const baseUrl = 'https://dev-lab-one.vercel.app/'
-const title = "Calendrier Numistral - " + day.title;
-const description = day.label + " - Découvrez une nouvelle image chaque jour";
+const title = "Calendrier Numistral - " + day.title
+const description = day.label + " - Découvrez une nouvelle image chaque jour"
 useSeoMeta({
     title,
     description,

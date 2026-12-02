@@ -1,6 +1,8 @@
 <template>
 
-    <NuxtLink :to="`/calendrier-numistral/${day.index}`" :style
+<!--  adds spoil in the link to send towards /calendrier-numistral/${day.index}?spoil -->
+    <NuxtLink :to="`/calendrier-numistral/${day.index}${spoil ? '?spoil' : ''}`" :style
+
         :class = "{'animate-pulse': keepPulsing && day.index === currentDay}"
         class="grid place-items-center border border-white/40 p-4 text-center min-h-[15vh] hover:border-white/60 rounded-md bg-teal-700 relative bg-cover bg-center"> 
 
@@ -27,13 +29,14 @@ const props = defineProps({
     }
 })
 
+//  creates a spoil ref that checks if "spoil" is in url args using use route
+const route = useRoute()
+const spoil = computed(() => route.query.spoil !== undefined)
+
+const currentDay = new Date().getDate()
+const isPassed = computed(() => spoil.value || props.day.index <= currentDay)
 
 const url = 'https://dev-lab-one.vercel.app/calendrier-numistral/'
-
-// const currentDay = 10
-const currentDay = new Date().getDate()
-const isPassed = computed(() => props.day.index <= currentDay)
-
 const style = computed(() => isPassed.value     ? { 'background-image': 'url(' + url + props.day.image + ')' } 
                                                 : { 'background-image': 'none' })
 

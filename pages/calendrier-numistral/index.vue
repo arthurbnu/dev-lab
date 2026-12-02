@@ -16,7 +16,7 @@
     </main>
 </template>
 
-<script setup lang="ts">
+<script setup>
 
 const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
   queryContent("/calendrier-numistral").find()
