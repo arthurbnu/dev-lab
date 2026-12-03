@@ -71,11 +71,12 @@ const day = dayNumber <= currentDayNumber || spoil.value
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title = "Calendrier Numistral - " + day.title
 const description = day.label + " - Découvrez une nouvelle image chaque jour"
+const ogImage = dayNumber <= currentDayNumber ? baseUrl + "calendrier-numistral/" + day.image : baseUrl + "calendrier-numistral/og_image.png"
 useSeoMeta({
     title,
     description,
     author: "arthur.brody@bnu.fr",
-    ogImage: baseUrl + day.image,
+    ogImage: ogImage,
     ogUrl: baseUrl + "calendrier-numistral",
     ogType: "website",
     ogTitle: title,
