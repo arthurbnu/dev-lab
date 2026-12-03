@@ -6,11 +6,11 @@
             :key="i" :style="{ left: `${Math.random() * 100}%`, animationDelay: `${Math.random() * 10}s`, animationDuration: `${8 + Math.random() * 12}s` }">❄</div>
         </div>
 
-        <CalendrierNumistralHeadings :show-hr="false"/>
+        <CalendrierNumistralHeader :show-hr="false"/>
 
-        <div v-auto-animate id="calendar-grid" class="grid grid-cols-4 md:grid-cols-6 gap-4 my-5" >
+        <section v-auto-animate id="calendar-grid" class="grid grid-cols-4 md:grid-cols-6 gap-4 my-5" >
             <CalendrierNumistralCalendarDay v-for="(day, index) in days" :key="index" :day />
-        </div>
+        </section>
 
 
     </main>

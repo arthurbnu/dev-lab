@@ -2,7 +2,7 @@
 
     <main class="advent-container mt-[-15px] space-y-8">
 
-        <CalendrierNumistralHeadings :showLink="false" />
+        <CalendrierNumistralHeader :show-link="false" />
 
         <div class="flex items-center gap-5">
             <h3 class="text-xl flex gap-3 items-baseline"> 
@@ -11,7 +11,7 @@
                     {{ day.label }}
                 </span>
             </h3>
-            <NuxtLink to="/calendrier-numistral" class="opacity-75 underline hover:opacity-100">
+            <NuxtLink to="/calendrier-numistral" class="underline opacity-75 hover:opacity-100">
                 Retour au calendrier
             </NuxtLink>
         </div>
@@ -27,8 +27,8 @@
 
             <div class = "space-y-4 text-md lg:text-lg">
                 <p>{{ day.description }}</p>
-                <p><strong>Auteur :</strong> {{ day.author }}</p>
-                <p><strong>Date :</strong> {{ day.date }}</p>
+                <p v-if = "day.author"><strong>Auteur :</strong> {{ day.author }}</p>
+                <p v-if = "day.date"><strong>Date :</strong> {{ day.date }}</p>
                 <p v-if = "day.url">
                     <a :href="day.url" target="_blank" class="text-teal-400 underline">Consulter sur Numistral</a>
                 </p>
@@ -59,8 +59,8 @@ const comingSoonDay = {
     description: `Revenez ici ${isTomorrow ? "demain !" : "dans " + diffBetweenTodayAndDay + " jours !"}`,
     image: "default.png",
     title: "",
-    author: "...",
-    date: "...",
+    author: "",
+    date: "",
     url : ""
 }
 
@@ -85,6 +85,3 @@ useSeoMeta({
 });
 
 </script>
-
-
-<style scoped></style>
