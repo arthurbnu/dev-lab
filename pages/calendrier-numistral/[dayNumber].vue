@@ -19,7 +19,7 @@
         <section class = "grid grid-cols-1 md:grid-cols-2 gap-8">
 
             <figure>
-                <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" class="w-full" />
+                <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" :class="day.image === 'default.png' ? 'w-[50%] lg:w-[80%]' : 'w-full'" />
                 <figcaption class="italic">
                     {{ day.title }}
                 </figcaption>
@@ -29,7 +29,7 @@
                 <p>{{ day.description }}</p>
                 <p><strong>Auteur :</strong> {{ day.author }}</p>
                 <p><strong>Date :</strong> {{ day.date }}</p>
-                <p>
+                <p v-if = "day.url">
                     <a :href="day.url" target="_blank" class="text-teal-400 underline">Consulter sur Numistral</a>
                 </p>
             </div>
@@ -58,10 +58,10 @@ const comingSoonDay = {
     label: "à découvrir bientôt",
     description: `Revenez ici ${isTomorrow ? "demain !" : "dans " + diffBetweenTodayAndDay + " jours !"}`,
     image: "default.png",
-    title: "à découvrir bientôt",
+    title: "",
     author: "...",
     date: "...",
-    url : "https://numistral.bnf.fr"
+    url : ""
 }
 
 const day = dayNumber <= currentDayNumber || spoil.value
@@ -80,9 +80,7 @@ useSeoMeta({
     ogType: "website",
     ogTitle: title,
     ogDescription: description,
-    //   robots: "index, follow",
-    // on désactive pour le moment le référencement des robots
-    robots: "noindex, nofollow",
+    robots: "index, follow",
     themeColor: "teal",
 });
 

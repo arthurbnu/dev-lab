@@ -4,7 +4,7 @@
                 <!-- <span class="animate-pulse">🎄</span> Calendrier de l'avent Numistral -->
                 <span>🎄</span> Calendrier de l'avent Numistral
             </h1>
-            <h2 class = "text-teal-600 text-lg md:text-xl">
+            <h2 class = "text-lg md:text-xl">
                 Bibliothèque numérique patrimoniale du site universitaire alsacien 
             </h2>
             <a v-if="showLink"
@@ -12,7 +12,7 @@
                 Visitez Numistral
             </a>
 
-        <hr class = "border-white/40 my-4">
+        <hr v-if="showHr" class = "border-white/40 my-4">
 
     </div>
 </template>
@@ -21,6 +21,10 @@
 
 defineProps({
     showLink: {
+        type: Boolean,
+        default: true
+    },
+    showHr: {
         type: Boolean,
         default: true
     }
