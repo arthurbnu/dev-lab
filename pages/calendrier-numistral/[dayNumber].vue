@@ -17,14 +17,12 @@
         </div>
 
         <section class = "grid grid-cols-1 md:grid-cols-2 gap-8">
-
             <figure>
                 <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" :class="day.image === 'default.png' ? 'w-[50%] lg:w-[80%]' : 'w-full'" />
                 <figcaption class="italic">
                     {{ day.title }}
                 </figcaption>
             </figure>
-
             <div class = "space-y-4 text-md lg:text-lg">
                 <p>{{ day.description }}</p>
                 <p v-if = "day.author"><strong>Auteur :</strong> {{ day.author }}</p>
@@ -46,7 +44,7 @@ const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
 );
 const days = daysConf.value?.[0]?.body
 const route = useRoute()
-const spoil = computed(() => route.query.spoil !== undefined)
+const spoil = route.query.spoil !== undefined
 const dayNumber = parseInt(route.params.dayNumber)
 
 const currentDayNumber = new Date().getDate()
@@ -64,7 +62,7 @@ const comingSoonDay = {
     url : ""
 }
 
-const day = dayNumber <= currentDayNumber || spoil.value
+const day = dayNumber <= currentDayNumber || spoil
                             ? days.find(d => d.index == dayNumber) 
                             : comingSoonDay
                             

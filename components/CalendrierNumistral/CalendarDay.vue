@@ -29,25 +29,15 @@ const props = defineProps({
     }
 })
 
-//  creates a spoil ref that checks if "spoil" is in url args using use route
 const route = useRoute()
-const spoil = computed(() => route.query.spoil !== undefined)
+const spoil = route.query.spoil !== undefined
 
 const currentDay = new Date().getDate()
-const isPassed = computed(() => spoil.value || props.day.index <= currentDay)
+const isPassed = spoil || props.day.index <= currentDay
 
 const url = 'https://dev-lab-one.vercel.app/calendrier-numistral/'
-const style = computed(() => isPassed.value     ? { 'background-image': 'url(' + url + props.day.image + ')' } 
-                                                : { 'background-image': 'none' })
-
-
-// // Current day animates shortly after being loaded
-// const keepPulsing = ref(true)
-// onMounted(() => {
-//     setTimeout(() => {
-//         keepPulsing.value = false
-//     }, 3000)
-// })
+const style = isPassed  ? { 'background-image': 'url(' + url + props.day.image + ')' } 
+                        : { 'background-image': 'none' }
 
 </script>
 

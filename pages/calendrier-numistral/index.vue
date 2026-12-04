@@ -22,8 +22,8 @@ const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
 
 const days = computed(() => daysConf.value?.[0]?.body)
 const baseUrl = 'https://dev-lab-one.vercel.app/'
-const title  = "Le calendrier de l'avent";
-const description = "Découvrez une nouvelle image chaque jour" ;
+const title  = "Le calendrier de l'avent Numistral";
+const description = "Bibliothèque numérique patrimoniale du site universitaire alsacien - Découvrez une nouvelle image chaque jour !" ;
 useSeoMeta({
   title,
   description,
@@ -31,7 +31,7 @@ useSeoMeta({
   ogImage: baseUrl + "calendrier-numistral/og_image.png",
   ogUrl: baseUrl + "calendrier-numistral",
   ogType: "website",
-  ogTitle:  "Numistral - " + title,
+  ogTitle: title,
   ogDescription: description,
   robots: "index, follow",
   themeColor: "teal",
