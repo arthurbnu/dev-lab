@@ -25,7 +25,7 @@
 const props = defineProps({
     day: {
         type: Object,
-        // default: () => ({})
+        required: true
     }
 })
 
@@ -35,7 +35,7 @@ const spoil = route.query.spoil !== undefined
 const currentDay = new Date().getDate()
 const isPassed = spoil || props.day.index <= currentDay
 
-const url = 'https://dev-lab-one.vercel.app/calendrier-numistral/'
+const url = 'https://dev-lab-one.vercel.app/calendrier-numistral/compressed/'
 const style = isPassed  ? { 'background-image': 'url(' + url + props.day.image + ')' } 
                         : { 'background-image': 'none' }
 
