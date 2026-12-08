@@ -18,7 +18,9 @@
 
         <section class = "grid grid-cols-1 md:grid-cols-2 gap-8">
             <figure>
-                <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" :class="day.image === 'default.png' ? 'w-[50%] lg:w-[80%]' : 'w-full'" />
+                <NuxtImg 
+                    @click="canFullscreen && $event.currentTarget.requestFullscreen()" 
+                    :src="'calendrier-numistral/' + day.image" :alt="day.title" :class="day.image === 'default.png' ? 'w-[50%] lg:w-[80%]' : 'w-full'" />
                 <figcaption class="italic">
                     {{ day.title }}
                 </figcaption>
@@ -33,7 +35,6 @@
             </div>
         </section>
     </main>
-
 </template>
 
 
@@ -65,6 +66,11 @@ const comingSoonDay = {
 const day = dayNumber <= currentDayNumber || spoil
                             ? days.find(d => d.index == dayNumber) 
                             : comingSoonDay
+
+
+
+const canFullscreen = ref(false)
+onMounted(() => canFullscreen.value = document.fullscreenEnabled ?? false)
                             
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title = "Calendrier Numistral - " + day.title
