@@ -184,8 +184,8 @@ onMounted(() => {
 })
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
-const title  = "Karaoké - proposez votre chanson ! ";
-const description = "Ajoutez vos chansons préférées à la liste pour les jouer avec Ambroise !" ;
+const title  = "Karaoké avec Ambroise et Ysé";
+const description = "Ajoutez vos chansons préférées à la liste pour les chanter avec Ambroise et Ysé !" ;
 useSeoMeta({
   title,
   description,
@@ -193,7 +193,7 @@ useSeoMeta({
   ogImage: baseUrl + "karaoke.png",
   ogUrl: baseUrl,
   ogType: "website",
-  ogTitle:  "Karaoké - " + title,
+  ogTitle:  title,
   ogDescription: description,
   robots: "index, follow",
   themeColor: "teal",
