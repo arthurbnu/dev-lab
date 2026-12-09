@@ -7,7 +7,7 @@
         <section class="flex items-center gap-5">
             <h3 class="text-xl flex gap-3 items-baseline"> 
                 <small >{{ dayNumber == 1 ? "1er" : dayNumber }} décembre </small>
-                <span class="text-teal-400 mr-3"> 
+                <span class="text-teal-400 mr-3 capitalize"> 
                     {{ day.label }}
                 </span>
             </h3>
@@ -17,7 +17,7 @@
         </section>
 
         <section class = "grid grid-cols-1 md:grid-cols-2 gap-8">
-            <button type="button" @click="open = true" aria-haspopup="dialog" class="cursor-zoom-in text-left">
+            <button type="button" @click="open = true" :disabled="day==comingSoonDay" aria-haspopup="dialog" class="cursor-zoom-in text-left">
                 <figure>
                     <NuxtImg 
                     :src="'calendrier-numistral/' + day.image" :alt="day.title"
@@ -63,14 +63,9 @@ const diffBetweenTodayAndDay = dayNumber - currentDayNumber
 const isTomorrow = diffBetweenTodayAndDay === 1
 
 const comingSoonDay = {
-    // index: 0,
     label: "à découvrir bientôt",
     description: `Revenez ici ${isTomorrow ? "demain !" : "dans " + diffBetweenTodayAndDay + " jours !"}`,
     image: "default.png",
-    title: "",
-    author: "",
-    date: "",
-    url : ""
 }
 
 const day = dayNumber <= currentDayNumber || spoil
