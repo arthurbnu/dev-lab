@@ -1,7 +1,8 @@
 <template>
     <div class="karaoke-container mt-[-15px]">
         <!-- Flocons de piano -->
-        <AppSnowFlakes whatIsFalling="🎹"/>
+        <!-- <AppSnowFlakes whatIsFalling="🎹"/> -->
+        <AppSnowFlakes />
         
         <div class="header-section">
             <h1>
