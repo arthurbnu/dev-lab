@@ -38,17 +38,8 @@
             </div>
         </section>
 
-        <UModal fullscreen v-model="open" :ui="{
-                background: 'bg-transparent dark:bg-transparent',
-                transition: {
-                    enter: 'ease-out duration-200',
-                    enterFrom: 'opacity-0',
-                    enterTo: 'opacity-100',
-                    leave: 'ease-in duration-150',
-                    leaveFrom: 'opacity-100',
-                    leaveTo: 'opacity-0',
-                    },}">
-            <div class="w-full h-full cursor-zoom-out" @click="open=false">
+        <UModal fullscreen v-model="open" :ui="{background: 'bg-transparent'}">
+            <div class="size-full cursor-zoom-out" @click="open=false">
                 <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" class="h-full object-contain m-auto"/>
             </div>
         </UModal>

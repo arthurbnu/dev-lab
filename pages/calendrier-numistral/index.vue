@@ -40,6 +40,7 @@ useSeoMeta({
 /*  overriding max-width and bg for this specific page */
 body:has(.advent-container){
     background: linear-gradient(90deg, rgba(6, 61, 92, 1) 0%, rgb(5, 51, 78) 49%, rgb(4, 36, 54) 100%);
+    color: white;
 
     .my-override-container{
         max-width: 1200px;
