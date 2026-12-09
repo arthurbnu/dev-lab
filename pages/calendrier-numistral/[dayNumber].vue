@@ -37,7 +37,7 @@
                 </p>
             </div>
         </section>
-        
+
         <UModal fullscreen v-model="open" :ui="{
                 background: 'bg-transparent dark:bg-transparent',
                 transition: {
@@ -61,7 +61,6 @@
 const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
   queryContent("/calendrier-numistral").find()
 );
-const dialog = ref(null)
 const open = ref(false)
 const days = daysConf.value?.[0]?.body
 const route = useRoute()
