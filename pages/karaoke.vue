@@ -1,15 +1,13 @@
 <template>
     <div class="karaoke-container mt-[-15px]">
-        <!-- Flocons de neige -->
-        <AppSnowFlakes />
+        <!-- Flocons de piano -->
+        <AppSnowFlakes whatIsFalling="🎹"/>
         
         <div class="header-section">
             <h1>
                 <span class="mic-animated">🎤</span> Karaoké
             </h1>
             <p class="subtitle flex">
-                <!-- <span>Le 21/09</span>
-                 <br> -->
                  <span>
                      avec Ambroise et Ysé
                  </span> 

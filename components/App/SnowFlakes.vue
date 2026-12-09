@@ -4,10 +4,20 @@
         <div class="snowflakes" aria-hidden="true">
             <div class="snowflake" v-for="i in 30" :key="i"
                 :style="{ left: `${Math.random() * 100}%`, animationDelay: `${Math.random() * 10}s`, animationDuration: `${8 + Math.random() * 12}s` }">
-                ❄</div>
+                {{ whatIsFalling }}
+            </div>
         </div>
     </ClientOnly>
 </template>
+
+<script setup>
+defineProps({
+    whatIsFalling: {
+        type: String,
+        default: '❄'
+    }
+})
+</script>
 
 <style scoped>
 .snowflakes {
