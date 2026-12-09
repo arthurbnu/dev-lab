@@ -38,7 +38,7 @@
             </div>
         </section>
 
-        <UModal fullscreen v-model="open" :ui="{background: 'bg-transparent'}">
+        <UModal fullscreen v-model="open" :ui="{background: 'bg-transparent backdrop-blur-md'}">
             <div class="size-full cursor-zoom-out" @click="open=false">
                 <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" class="h-full object-contain m-auto"/>
             </div>
