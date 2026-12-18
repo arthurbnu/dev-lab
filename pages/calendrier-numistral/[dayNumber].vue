@@ -38,7 +38,7 @@
             </div>
         </section>
 
-        <UModal fullscreen v-model="open" :ui="{background: 'bg-transparent backdrop-blur-md'}">
+        <UModal fullscreen v-model="open"  tabindex="0" :ui="{background: 'bg-transparent backdrop-blur-md'}">
             <div class="size-full cursor-zoom-out" @click="open=false">
                 <NuxtImg :src="'calendrier-numistral/' + day.image" :alt="day.title" class="h-full object-contain m-auto"/>
             </div>
@@ -52,12 +52,13 @@
 const { data: daysConf } = await useAsyncData("calendrier-numistral", () =>
   queryContent("/calendrier-numistral").find()
 );
-const open = ref(false)
-const days = daysConf.value?.[0]?.body
-const route = useRoute()
-const spoil = route.query.spoil !== undefined
-const dayNumber = parseInt(route.params.dayNumber)
 
+const route = useRoute()
+const dayNumber = parseInt(route.params.dayNumber)
+const days = daysConf.value?.[0]?.body
+const spoil = route.query.spoil !== undefined
+
+const open = ref(false)
 const currentDayNumber = new Date().getDate()
 const diffBetweenTodayAndDay = dayNumber - currentDayNumber
 const isTomorrow = diffBetweenTodayAndDay === 1
@@ -68,9 +69,19 @@ const comingSoonDay = {
     image: "default.png",
 }
 
-const day = dayNumber <= currentDayNumber || spoil
-                            ? days.find(d => d.index == dayNumber) 
-                            : comingSoonDay
+const UnvalidDay = {
+    label: "Jour non valide",
+    description: "Le jour que vous avez demandé n'existe pas encore dans le calendrier grégorien.",
+    image: "default.png",
+}
+
+const numberIsValid = dayNumber && dayNumber >= 1 && dayNumber <= 24 && days?.find(d => d.index == dayNumber)
+
+const day = !numberIsValid
+                ? UnvalidDay
+                : dayNumber <= currentDayNumber || spoil
+                    ? days.find(d => d.index == dayNumber) 
+                    : comingSoonDay
 
 const baseUrl = 'https://dev-lab-one.vercel.app/'
 const title = "Calendrier Numistral - " + day.title
